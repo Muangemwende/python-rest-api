@@ -1,9 +1,14 @@
-@app.route("/product/<barcode>")
-def get_product(barcode):
+import requests
+
+
+def fetch_product_from_api(barcode):
     url = f"https://world.openfoodfacts.org/api/v0/product/{barcode}.json"
 
     response = requests.get(url)
 
-    data = response.json()
+    if response.status_code == 200:
+        return response.json()
 
-    return jsonify(data)
+    return {
+        "error": "Product not found"
+    }
